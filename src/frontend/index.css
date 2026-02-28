@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree[wght].woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+}
+
+@layer base {
+  :root {
+    --radius: 0.875rem;
+
+    /* HelloHabit Coral Sunrise palette */
+    --background: 0.98 0.005 80;
+    --foreground: 0.18 0.02 50;
+
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.02 50;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.02 50;
+
+    /* Coral primary */
+    --primary: 0.62 0.19 30;
+    --primary-foreground: 1 0 0;
+
+    /* Warm secondary */
+    --secondary: 0.94 0.03 70;
+    --secondary-foreground: 0.25 0.04 50;
+
+    --muted: 0.94 0.01 70;
+    --muted-foreground: 0.52 0.03 60;
+
+    /* Warm amber accent */
+    --accent: 0.90 0.09 80;
+    --accent-foreground: 0.25 0.06 50;
+
+    --destructive: 0.55 0.22 27;
+    --destructive-foreground: 1 0 0;
+
+    --border: 0.88 0.02 70;
+    --input: 0.90 0.02 70;
+    --ring: 0.62 0.19 30;
+
+    /* Semantic extras */
+    --success: 0.68 0.16 150;
+    --success-foreground: 1 0 0;
+    --warning: 0.80 0.17 75;
+    --warning-foreground: 0.18 0.04 50;
+
+    /* Charts */
+    --chart-1: 0.62 0.19 30;
+    --chart-2: 0.68 0.16 150;
+    --chart-3: 0.70 0.17 250;
+    --chart-4: 0.80 0.17 75;
+    --chart-5: 0.65 0.19 320;
+
+    /* Sidebar */
+    --sidebar: 1 0 0;
+    --sidebar-foreground: 0.18 0.02 50;
+    --sidebar-primary: 0.62 0.19 30;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.94 0.03 70;
+    --sidebar-accent-foreground: 0.25 0.04 50;
+    --sidebar-border: 0.88 0.02 70;
+    --sidebar-ring: 0.62 0.19 30;
+  }
+
+  .dark {
+    --background: 0.14 0.012 260;
+    --foreground: 0.96 0.005 80;
+
+    --card: 0.19 0.015 260;
+    --card-foreground: 0.96 0.005 80;
+
+    --popover: 0.22 0.018 260;
+    --popover-foreground: 0.96 0.005 80;
+
+    /* Coral stays vibrant in dark */
+    --primary: 0.72 0.19 30;
+    --primary-foreground: 0.12 0.01 30;
+
+    --secondary: 0.24 0.02 260;
+    --secondary-foreground: 0.92 0.005 80;
+
+    --muted: 0.22 0.018 260;
+    --muted-foreground: 0.60 0.015 80;
+
+    --accent: 0.28 0.03 260;
+    --accent-foreground: 0.92 0.005 80;
+
+    --destructive: 0.68 0.22 25;
+    --destructive-foreground: 0.96 0.005 80;
+
+    --border: 1 0 0 / 10%;
+    --input: 1 0 0 / 12%;
+    --ring: 0.72 0.19 30;
+
+    --success: 0.72 0.18 150;
+    --success-foreground: 0.12 0.01 150;
+    --warning: 0.82 0.18 75;
+    --warning-foreground: 0.12 0.01 75;
+
+    --chart-1: 0.72 0.19 30;
+    --chart-2: 0.72 0.18 150;
+    --chart-3: 0.72 0.17 250;
+    --chart-4: 0.82 0.18 75;
+    --chart-5: 0.70 0.19 320;
+
+    --sidebar: 0.19 0.015 260;
+    --sidebar-foreground: 0.96 0.005 80;
+    --sidebar-primary: 0.72 0.19 30;
+    --sidebar-primary-foreground: 0.12 0.01 30;
+    --sidebar-accent: 0.24 0.02 260;
+    --sidebar-accent-foreground: 0.92 0.005 80;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.72 0.19 30;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-success {
+    color: oklch(var(--success));
+  }
+  .bg-success {
+    background-color: oklch(var(--success));
+  }
+  .text-success-foreground {
+    color: oklch(var(--success-foreground));
+  }
+  .text-warning {
+    color: oklch(var(--warning));
+  }
+  .bg-warning {
+    background-color: oklch(var(--warning));
+  }
+
+  /* Habit card gradient blobs */
+  .habit-blob {
+    background: radial-gradient(
+      ellipse at 80% 20%,
+      oklch(var(--primary) / 0.08) 0%,
+      transparent 60%
+    );
+  }
+
+  /* Streak fire glow */
+  .streak-glow {
+    text-shadow: 0 0 10px oklch(var(--warning) / 0.7);
+  }
+
+  /* Bottom nav safe area */
+  .safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--border));
+  border-radius: 9999px;
+}
+
+/* Timer digit animation */
+@keyframes digit-flip {
+  0% { transform: translateY(-4px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.digit-flip {
+  animation: digit-flip 0.15s ease-out;
+}
+
+/* Habit check pulse */
+@keyframes check-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.check-pulse {
+  animation: check-pulse 0.3s ease-out;
+}
